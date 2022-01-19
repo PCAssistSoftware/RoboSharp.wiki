@@ -1,17 +1,17 @@
 #### Implemented Interfaces:
-- None
+- INotifyPropertyChanged
+- ICloneable
 
 #### Implemented By:
-- 
+- [SpeedStatistic](https://github.com/tjscience/RoboSharp/wiki/SpeedStatistic)
+- [AverageSpeedStatistic](https://github.com/tjscience/RoboSharp/wiki/AverageSpeedStatistic)
 
 #### Properties:
 
 | Property Name | Property Type | Description |
 | ------------- |  ------------ | ----------- |
-| Name | string | Custom Name for the object to refer to it by - Has no effect on functionality. |
+| BytesPerSec | decimal |  Average Transfer Rate in Bytes/Second |
+| MegaBytesPerMin | decimal | Average Transfer Rate in MB/Minute |
 
 #### Events:
-
-| Event Name | EventArgs Type | Description |
-| ------------- |  ------------ | ----------- |
-|  |  |  |
+None
