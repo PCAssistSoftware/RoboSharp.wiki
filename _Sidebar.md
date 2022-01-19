@@ -2,5 +2,10 @@
 ### [RoboCommand](https://github.com/tjscience/RoboSharp/wiki/RoboCommand)
 ### [IRoboCommand](https://github.com/tjscience/RoboSharp/wiki/IRoboCommand)
 ### [RoboQueue](https://github.com/tjscience/RoboSharp/wiki/RoboQueue)
-### [IProgressEstimator Types](https://github.com/tjscience/RoboSharp/wiki/IProgressEstimator)
-### [IStatistic & Statistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)
+### [IProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/IProgressEstimator)
+* #### [ProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/ProgressEstimator)
+* #### [RoboQueueProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/RoboQueueProgressEstimator)
+### [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)
+* #### [Statistic](https://github.com/tjscience/RoboSharp/wiki/Statistic)
+* #### [StatChangedEventArg](https://github.com/tjscience/RoboSharp/wiki/StatChangedEventArg)
+
