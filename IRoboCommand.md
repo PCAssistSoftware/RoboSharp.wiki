@@ -1,5 +1,3 @@
-# IStatistic
-
 #### Implemented Interfaces:
 - None
 
