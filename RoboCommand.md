@@ -27,7 +27,7 @@ See [IRoboCommand](https://github.com/tjscience/RoboSharp/wiki/IRoboCommand) for
 public override Task Start(string domain = "", string username = "", string password = "")
 {
     if (!IsValidForSync) return Task.Delay(0); //IsValidForSync is a property of the derived class
-    System.IO.File.AppendAllLines(MyApplication.LogFilePath, $"Starting Asynchronous RobotCopy Command: \n{this.GetCommandText()}");
+    System.IO.File.AppendAllLines(MyApplication.LogFilePath, $"Starting RobotCopy Command: \n{this.GetCommandText()}");
     return base.Start(domain,username,password);
 }
 ```
