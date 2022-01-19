@@ -1,17 +1,22 @@
+#### Description: 
+ Read-Only interface for [RoboCopyCombinedExitStatus](https://github.com/tjscience/RoboSharp/wiki/IRoboCopyCombinedExitStatus)
+
 #### Implemented Interfaces:
-- None
+- INotifyPropertyChanged
+- ICloneable
 
 #### Implemented By:
-- 
+- [RoboCopyCombinedExitStatus](https://github.com/tjscience/RoboSharp/wiki/IRoboCopyCombinedExitStatus)
 
 #### Properties:
 
 | Property Name | Property Type | Description |
 | ------------- |  ------------ | ----------- |
-| Name | string | Custom Name for the object to refer to it by - Has no effect on functionality. |
+| WasCancelled | bool | Custom Name for the object to refer to it by - Has no effect on functionality. |
+| AnyNoCopyNoError | bool | |
+| AnyWasCancelled | bool | |
+| AllSuccessful | bool | |
+| AllSuccessful_WithWarnings | bool | |
 
 #### Events:
-
-| Event Name | EventArgs Type | Description |
-| ------------- |  ------------ | ----------- |
-|  |  |  |
+None
