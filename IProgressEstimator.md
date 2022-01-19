@@ -2,7 +2,8 @@
 - None
 
 #### Implemented By:
-- 
+- [ProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/ProgressEstimator)
+- [RoboQueueProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/RoboQueueProgressEstimator)
 
 #### Properties:
 
