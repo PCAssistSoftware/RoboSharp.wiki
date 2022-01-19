@@ -21,7 +21,7 @@
 <br/>- <a href="https://github.com/tjscience/RoboSharp/wiki/IResults">IResults Interface</a> 
 <br/>- <a href="https://github.com/tjscience/RoboSharp/wiki/RoboCopyResultsList">RoboCopyResultsList</a>
 <br/>- <a href="https://github.com/tjscience/RoboSharp/wiki/IRoboCopyResultsList">IRoboCopyResultsList Interface</a>
-<br/><br/>
+</details>
 <details>
 <summary>ExitStatus Objects</summary>
 - <a href="https://github.com/tjscience/RoboSharp/wiki/RoboCopyExitStatus">RoboCopyExitStatus</a>
@@ -45,5 +45,4 @@
 - <a href="https://github.com/tjscience/RoboSharp/wiki/IProgressEstimator">IProgressEstimator Interface</a> 
 <br/>- <a href="https://github.com/tjscience/RoboSharp/wiki/ProgressEstimator">ProgressEstimator</a> 
 <br/>- <a href="https://github.com/tjscience/RoboSharp/wiki/RoboQueueProgressEstimator">RoboQueueProgressEstimator</a> 
-</details>
 </details>
