@@ -5,7 +5,7 @@
 - ICloneable
 
 #### Implemented By:
-- Statistic
+- [Statistic](https://github.com/tjscience/RoboSharp/wiki/Statistic)
 
 #### Properties:
 
