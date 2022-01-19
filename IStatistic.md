@@ -17,7 +17,7 @@
 | Failed |  long | Total that failed to copy or move - for Bytes this is total size of all items that failed |
 | Extras |  long | Total Extra that exist in the Destination (but are missing from the Source) - for Bytes this is total size of all Extra items |
 
-## Events:
+#### Events:
 
 | Event Name | EventArgs Type | Description |
 | ------------- |  ------------ | ----------- |
@@ -29,3 +29,19 @@
 | OnFailedChanged | StatChangedEventArg | Occurs when the FAILED property is updated. |
 | OnExtrasChanged | StatChangedEventArg | Occurs when the EXTRAS property is updated. |
 
+
+***
+
+
+# StatChangedEventArg 
+
+- Derived from PropertyChangedEventArgs
+
+| Property Name | Property Type | Description |
+| ------------- |  ------------ | ----------- |
+| PropertyName |  string | Part of PropertyChangedEventArgs - Describes the property name that has been changed. <br/>If more than one item has been changed, this will be string.Empty ( "" ) |
+| Sender |  IStatistic | IStatistic reference to the sender for easier consumption |
+| StatType |  Statistic.StatType | StatType of the sender |
+| OldValue |  long | Previous Value <br/>- If PropertyName == string.Empty, this will be the previous value of Total <br/>- If PropertyName = "Name" this will be 0.|
+| NewValue |  long | New Value <br/>- If PropertyName == string.Empty, this will be the current value of Total <br/>- If PropertyName = "Name" this will be 0. |
+| Difference|  long | Result of NewValue - OldValue |
