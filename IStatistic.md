@@ -4,6 +4,9 @@
 - INotifyPropertyChanged
 - ICloneable
 
+#### Implemented By:
+- Statistic
+
 #### Properties:
 
 | Property Name | Property Type | Description |
@@ -21,27 +24,10 @@
 
 | Event Name | EventArgs Type | Description |
 | ------------- |  ------------ | ----------- |
-| PropertyChanged | StatChangedEventArg | Occurs when one or more property values changes. |
-| OnTotalChanged | StatChangedEventArg | Occurs when the TOTAL property is updated. |
-| OnCopiedChanged | StatChangedEventArg | Occurs when the COPIED property is updated. |
-| OnSkippedChanged | StatChangedEventArg | Occurs when the SKIPPED property is updated. |
-| OnMisMatchChanged | StatChangedEventArg | Occurs when the MISMATCH property is updated. |
-| OnFailedChanged | StatChangedEventArg | Occurs when the FAILED property is updated. |
-| OnExtrasChanged | StatChangedEventArg | Occurs when the EXTRAS property is updated. |
-
-
-***
-
-
-# StatChangedEventArg 
-
-- Derived from PropertyChangedEventArgs
-
-| Property Name | Property Type | Description |
-| ------------- |  ------------ | ----------- |
-| PropertyName |  string | Part of PropertyChangedEventArgs - Describes the property name that has been changed. <br/>If more than one item has been changed, this will be string.Empty ( "" ) |
-| Sender |  IStatistic | IStatistic reference to the sender for easier consumption |
-| StatType |  Statistic.StatType | StatType of the sender |
-| OldValue |  long | Previous Value <br/>- If PropertyName == string.Empty, this will be the previous value of Total <br/>- If PropertyName = "Name" this will be 0.|
-| NewValue |  long | New Value <br/>- If PropertyName == string.Empty, this will be the current value of Total <br/>- If PropertyName = "Name" this will be 0. |
-| Difference|  long | Result of NewValue - OldValue |
+| PropertyChanged | [StatChangedEventArg](https://github.com/tjscience/RoboSharp/wiki/StatChangedEventArg) | Occurs when one or more property values changes. |
+| OnTotalChanged | [StatChangedEventArg](https://github.com/tjscience/RoboSharp/wiki/StatChangedEventArg)| Occurs when the TOTAL property is updated. |
+| OnCopiedChanged | [StatChangedEventArg](https://github.com/tjscience/RoboSharp/wiki/StatChangedEventArg)| Occurs when the COPIED property is updated. |
+| OnSkippedChanged | [StatChangedEventArg](https://github.com/tjscience/RoboSharp/wiki/StatChangedEventArg)| Occurs when the SKIPPED property is updated. |
+| OnMisMatchChanged | [StatChangedEventArg](https://github.com/tjscience/RoboSharp/wiki/StatChangedEventArg)| Occurs when the MISMATCH property is updated. |
+| OnFailedChanged | [StatChangedEventArg](https://github.com/tjscience/RoboSharp/wiki/StatChangedEventArg)| Occurs when the FAILED property is updated. |
+| OnExtrasChanged | [StatChangedEventArg](https://github.com/tjscience/RoboSharp/wiki/StatChangedEventArg)| Occurs when the EXTRAS property is updated. |
