@@ -1,5 +1,6 @@
 #### Implemented Interfaces:
 - [IProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/IProgressEstimator)
+- [IResults](https://github.com/tjscience/RoboSharp/wiki/IResults)
 
 #### Properties:
 
