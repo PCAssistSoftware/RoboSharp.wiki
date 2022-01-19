@@ -9,10 +9,14 @@
 
 | Property Name | Property Type | Description |
 | ------------- |  ------------ | ----------- |
-| Name | string | Custom Name for the object to refer to it by - Has no effect on functionality. |
+| DirectoriesStatistic | [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)| Estimate of current number of files processed while the job is still running. |
+| FilesStatistic| [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)| Estimate of current number of files processed while the job is still running. |
+| BytesStatistic| [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)| Estimate of current number of bytes processed while the job is still running. |
 
 #### Events:
+None
 
-| Event Name | EventArgs Type | Description |
-| ------------- |  ------------ | ----------- |
-|  |  |  |
+#### Methods:
+
+* GetExitCode()
+   * Parse this object's stats and return a [RoboCopyExitCodes](https://github.com/tjscience/RoboSharp/wiki/IStatistic) enum.
