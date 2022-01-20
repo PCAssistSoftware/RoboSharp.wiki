@@ -20,7 +20,9 @@
 
 # RoboQueue Example Code
 
-## The following code was used to set up a RoboQueue job in a window that displays progress and results: (WinForms application)
+The following code was used to set up a RoboQueue job in a window that displays progress and results: (WinForms application).
+This code runs RoboQueue as ListOnly, then immediately starts the copy operation.
+
 
 #### Members of the form
 
