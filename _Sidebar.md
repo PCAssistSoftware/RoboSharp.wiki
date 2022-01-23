@@ -48,5 +48,5 @@
 </details>
 <details>
 <summary>Code Snippets</summary>
-- <a href="https://github.com/tjscience/RoboSharp/wiki/CodeSnippets">Code Snippets</a>
+- <a href="https://github.com/tjscience/RoboSharp/wiki/Code-Snippets">Code Snippets</a>
 </details>
