@@ -46,3 +46,7 @@
 <br/>- <a href="https://github.com/tjscience/RoboSharp/wiki/ProgressEstimator">ProgressEstimator</a> 
 <br/>- <a href="https://github.com/tjscience/RoboSharp/wiki/RoboQueueProgressEstimator">RoboQueueProgressEstimator</a> 
 </details>
+<details>
+<summary>Code Snippets</summary>
+- <a href="https://github.com/tjscience/RoboSharp/wiki/CodeSnippets">Code Snippets</a>
+</details>
