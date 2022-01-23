@@ -1,0 +1,1 @@
+This section contains various code snippets that may be useful to anyone creating apps which use RoboSharp
