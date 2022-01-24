@@ -23,6 +23,7 @@ public void Backup()
     // or
     // var FilestoExclude = new List<string>(new[] { "myfile.txt", "my file.txt" });
     // backup.SelectionOptions.ExcludedFiles.AddRange(FilestoExclude);
+    // same methods can be used for ExcludedDirectories
 
     // retry options
     backup.RetryOptions.RetryCount = 1;
