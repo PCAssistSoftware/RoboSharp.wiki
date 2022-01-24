@@ -9,13 +9,21 @@ public void Backup()
     // events
     backup.OnFileProcessed += backup_OnFileProcessed;
     backup.OnCommandCompleted += backup_OnCommandCompleted;
+
     // copy options
     backup.CopyOptions.Source = Source.Text;
     backup.CopyOptions.Destination = Destination.Text;
     backup.CopyOptions.CopySubdirectories = true;
-    backup.CopyOptions.UseUnbufferedIo = true;            
+    backup.CopyOptions.UseUnbufferedIo = true; 
+           
     // select options
     backup.SelectionOptions.OnlyCopyArchiveFilesAndResetArchiveFlag = true;
+    backup.SelectionOptions.ExcludedFiles.Add("myfile.txt");
+    backup.SelectionOptions.ExcludedFiles.Add("my file.txt");
+    // or
+    // var FilestoExclude = new List<string>(new[] { "myfile.txt", "my file.txt" });
+    // backup.SelectionOptions.ExcludedFiles.AddRange(FilestoExclude);
+
     // retry options
     backup.RetryOptions.RetryCount = 1;
     backup.RetryOptions.RetryWaitTime = 2;
