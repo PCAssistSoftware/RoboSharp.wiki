@@ -22,6 +22,7 @@ Public Sub Backup()
         ' or
         'Dim FilestoExclude As New List(Of String)({"myfile.txt", "my file.txt"})
         'backup.SelectionOptions.ExcludedFiles.AddRange(FilestoExclude)
+        'same methods can be used for ExcludedDirectories
 
 	' retry options
 	backup.RetryOptions.RetryCount = 1
