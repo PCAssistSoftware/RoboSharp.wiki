@@ -48,5 +48,6 @@
 </details>
 <details>
 <summary>Code Snippets</summary>
-- <a href="https://github.com/tjscience/RoboSharp/wiki/Code-Snippets">Code Snippets</a>
+- <a href="https://github.com/tjscience/RoboSharp/wiki/Code-Snippets-(C%23)">C#</a>
+- <a href="https://github.com/tjscience/RoboSharp/wiki/Code-Snippets-(VB)">VB</a>
 </details>
