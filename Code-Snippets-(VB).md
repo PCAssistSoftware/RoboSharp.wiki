@@ -8,11 +8,13 @@ Public Sub Backup()
 	' events
 	AddHandler backup.OnFileProcessed, AddressOf backup_OnFileProcessed
 	AddHandler backup.OnCommandCompleted, AddressOf backup_OnCommandCompleted
+
 	' copy options
 	backup.CopyOptions.Source = Source.Text
 	backup.CopyOptions.Destination = Destination.Text
 	backup.CopyOptions.CopySubdirectories = True
 	backup.CopyOptions.UseUnbufferedIo = True
+
 	' select options
 	backup.SelectionOptions.OnlyCopyArchiveFilesAndResetArchiveFlag = True
         backup.SelectionOptions.ExcludedFiles.Add("myfile.txt")
@@ -20,6 +22,7 @@ Public Sub Backup()
         ' or
         'Dim FilestoExclude As New List(Of String)({"myfile.txt", "my file.txt"})
         'backup.SelectionOptions.ExcludedFiles.AddRange(FilestoExclude)
+
 	' retry options
 	backup.RetryOptions.RetryCount = 1
 	backup.RetryOptions.RetryWaitTime = 2
