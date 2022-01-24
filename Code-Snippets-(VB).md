@@ -22,7 +22,7 @@ Public Sub Backup()
 End Sub
 
 Private Sub backup_OnFileProcessed(ByVal sender As Object, ByVal e As FileProcessedEventArgs)
-	Dispatcher.BeginInvoke(CType(Sub()
+	Me.BeginInvoke(CType(Sub()
 		CurrentOperation.Text = e.ProcessedFile.FileClass
 		CurrentFile.Text = e.ProcessedFile.Name
 		CurrentSize.Text = e.ProcessedFile.Size.ToString()
@@ -30,7 +30,7 @@ Private Sub backup_OnFileProcessed(ByVal sender As Object, ByVal e As FileProces
 End Sub
 
 Private Sub backup_OnCommandCompleted(ByVal sender As Object, ByVal e As RoboCommandCompletedEventArgs)
-	Dispatcher.BeginInvoke(CType(Sub()
+	Me.BeginInvoke(CType(Sub()
 		MessageBox.Show("Backup Complete!")
 	End Sub, Action))
 End Sub
@@ -46,7 +46,7 @@ Basic usage example shown below - the new methods are all demonstrated in more d
 Private JobResults As New Results.RoboCopyResultsList()
 
 Private Sub copy_OnCommandCompleted(ByVal sender As Object, ByVal e As RoboCommandCompletedEventArgs)
-   Dispatcher.BeginInvoke(CType(Sub()
+   Me.BeginInvoke(CType(Sub()
 	   OptionsGrid.IsEnabled = True
 	   ProgressGrid.IsEnabled = False
 
