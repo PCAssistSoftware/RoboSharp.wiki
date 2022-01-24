@@ -15,6 +15,11 @@ Public Sub Backup()
 	backup.CopyOptions.UseUnbufferedIo = True
 	' select options
 	backup.SelectionOptions.OnlyCopyArchiveFilesAndResetArchiveFlag = True
+        backup.SelectionOptions.ExcludedFiles.Add("myfile.txt")
+        backup.SelectionOptions.ExcludedFiles.Add("my file.txt")
+        ' or
+        'Dim FilestoExclude As New List(Of String)({"myfile.txt", "my file.txt"})
+        'backup.SelectionOptions.ExcludedFiles.AddRange(FilestoExclude)
 	' retry options
 	backup.RetryOptions.RetryCount = 1
 	backup.RetryOptions.RetryWaitTime = 2
