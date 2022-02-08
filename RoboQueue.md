@@ -61,7 +61,7 @@ This code runs RoboQueue as ListOnly, then immediately starts the copy operation
     // Await Count - Runs all List-Only jobs at same time
     RoboCopyCommands.ForEach(cmd => cmd.CopyOptions.MultiThreadedCopiesCount = 3);
     RoboCopyCommands.MaxConcurrentJobs = 0;
-    IRoboCopyResultsList ListResults = await RoboCopyCommands.StartAll_ListOnly();
+    IRoboQueueResults ListResults = await RoboCopyCommands.StartAll_ListOnly();
     TotalFiles = ListResults.FilesStatistic.Total; //Assign value for progress bar
 
     //Event Handlers for Copy Operation
@@ -74,7 +74,7 @@ This code runs RoboQueue as ListOnly, then immediately starts the copy operation
     this.SetPauseResumeButtonState(true);
     RoboCopyCommands.ForEach(cmd => cmd.CopyOptions.MultiThreadedCopiesCount = 1);
     RoboCopyCommands.MaxConcurrentJobs = 1;                
-    IRoboCopyResultsList RunResults = await RoboCopyCommands.StartAll();
+    IRoboQueueResults RunResults = await RoboCopyCommands.StartAll();
 
     started = false;
     IsComplete = true;
