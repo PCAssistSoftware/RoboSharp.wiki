@@ -23,25 +23,25 @@ See [IRoboCommand](https://github.com/tjscience/RoboSharp/wiki/IRoboCommand) for
 #### Start()
 - All methods that start the RoboCopy process call this method, so overriding it will affect all other Start* calls.
 - Below is an example of an override for this method:
-```
+````csharp
 public override Task Start(string domain = "", string username = "", string password = "")
 {
     if (!IsValidForSync) return Task.Delay(0); //IsValidForSync is a property of the derived class
     System.IO.File.AppendAllLines(MyApplication.LogFilePath, $"Starting RobotCopy Command: \n{this.GetCommandText()}");
     return base.Start(domain,username,password);
 }
-```
+````
 
 #### StartAsync()
 - The base method simply awaits Start(), then returns the result of GetResults() method.
 - Below is an example of an override for this method:
-```
+````csharp
 public override async Task<RoboCopyResults> StartAsync(string domain = "", string username = "", string password = "")
 {
     if (!IsValidForSync) return null; //IsValidForSync is a property of the derived class
     return await base.StartAsync(domain,username,password);
 }
-```
+````
 
 If using the both above overrides, StartAsync will:
 - Evalaute IsValidForSync
