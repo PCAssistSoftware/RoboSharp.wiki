@@ -1,6 +1,3 @@
-## Implemented Interfaces:
-- None
-
 ## Implemented By:
 - [RoboCommand](https://github.com/tjscience/RoboSharp/wiki/RoboCommand)
 - [JobFile](https://github.com/tjscience/RoboSharp/wiki/JobFile)
