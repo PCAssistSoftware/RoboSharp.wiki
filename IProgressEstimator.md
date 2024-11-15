@@ -1,6 +1,3 @@
-#### Implemented Interfaces:
-- None
-
 #### Implemented By:
 - [ProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/ProgressEstimator)
 - [RoboQueueProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/RoboQueueProgressEstimator)
@@ -14,7 +11,14 @@
 | BytesStatistic| [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)| Estimate of current number of bytes processed while the job is still running. |
 
 #### Events:
-None
+
+**Name** : ValuesUpdated
+
+**Delegate** :  [UIUpdateEventHandler](https://github.com/tjscience/RoboSharp/blob/dev/RoboSharp/Results/ProgressEstimator.cs#L133C30-L133C49)
+
+**Event Object** [IProgressEstimatorUpdateEventArgs](https://github.com/tjscience/RoboSharp/blob/dev/RoboSharp/EventArgObjects/IProgressEstimatorUpdateEventArgs.cs#L14)
+
+This event is fired when the values of the progress estimator are updated. Default implementations will only raise the event every 150ms in order to avoid overloading the UI.
 
 #### Methods:
 
