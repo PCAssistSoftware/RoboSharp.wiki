@@ -1,17 +1,17 @@
-#### Implemented Interfaces:
+## Implemented Interfaces:
 - None
 
-#### Implemented By:
+## Implemented By:
 - [RoboCommand](https://github.com/tjscience/RoboSharp/wiki/RoboCommand)
 - [JobFile](https://github.com/tjscience/RoboSharp/wiki/JobFile)
 
-#### Properties:
+## Properties:
 
 | Property Name | Property Type | Description |
 | ------------- |  ------------ | ----------- |
 | Name | string | Custom Name for the object to refer to it by - Has no effect on functionality. |
 
-#### Events:
+## Events:
 
 <table>
 <thead><tr>
@@ -51,14 +51,11 @@
 <td>Occurs when an [IProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/IProgressEstimator) has become available for this copy operation.</td>
 </tr>
 
-
 <tr>
 <td>TaskFaulted</td>
 <td>UnhandledExceptionEventHandler </td>
 <td> Occurs if the RoboCommand task is stopped due to an unhandled exception. Occurs instead of `OnCommandCompleted`</td>
 </tr>
-
-
 
 <tbody>
 </table>
