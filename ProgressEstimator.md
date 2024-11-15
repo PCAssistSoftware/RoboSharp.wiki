@@ -1,16 +1,17 @@
 ## Purpose:
 This object can be used to report live results of a robocopy operation to a user interface. Note that the final results may differ depending on the logging options used. (If skipped files are not written to the log, the estimator will be unaware of them and the estimator will have a different value than the final tally reported by robocopy).
 
-## Implemented Interfaces:
-- [IProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/IProgressEstimator)
-- [IResults](https://github.com/tjscience/RoboSharp/wiki/IResults)
-
-
 ## Typical Usage 
 
 - Methods would be used for custom implementations, see [RoboMover](https://github.com/tjscience/RoboSharp/blob/dev/RoboSharp.Extensions/RoboMover.cs)
 
 - UI Usage would be used based on the IProgressEstimator interface, see [IProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/IProgressEstimator/)
+
+## Implemented Interfaces:
+- [IProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/IProgressEstimator)
+- [IResults](https://github.com/tjscience/RoboSharp/wiki/IResults)
+
+
 
 ## Properties:
 
