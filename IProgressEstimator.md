@@ -11,7 +11,7 @@ This interface is for reporting number of files and directories, not file copy p
 
 | Property Name | Property Type | Description |
 | ------------- |  ------------ | ----------- |
-| DirectoriesStatistic | [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)| Estimate of current number of files processed while the job is still running. |
+| DirectoriesStatistic | [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)| Estimate of current number of directories processed while the job is still running. |
 | FilesStatistic| [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)| Estimate of current number of files processed while the job is still running. |
 | BytesStatistic| [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)| Estimate of current number of bytes processed while the job is still running. |
 
