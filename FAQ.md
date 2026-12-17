@@ -105,6 +105,10 @@ Check that you attached the handler before starting, and that `LoggingOptions.No
 
 Events are raised on background threads. Use `Dispatcher.BeginInvoke` in WPF or `BeginInvoke` in WinForms. See [Progress Reporting](https://github.com/PCAssistSoftware/RoboSharp/wiki/Progress-Reporting#wpf-example).
 
+### `TaskFaulted` is raised or `Start` throws a `Win32Exception`
+
+Robocopy itself could not be started, usually because `Configuration.RoboCopyExe` points to the wrong place. Since 1.6.5 the real error is reported this way. Earlier versions left the command marked as running forever, and could crash the application later.
+
 ### `Successful` is true but some files were not copied
 
 `Status.Successful` only becomes false for serious errors. Check `RoboCopyErrors` or the exit code as well: see [Results and Errors](https://github.com/PCAssistSoftware/RoboSharp/wiki/Results-and-Errors#do-not-rely-on-successful-alone).
@@ -121,7 +125,9 @@ Dispose the command when your application closes, for example in `FormClosing`. 
 
 ### `await` never returns after I dispose a command
 
-Disposing a running command stops Robocopy, but its task never completes. Call `Stop()`, await the task, and then dispose.
+Fixed in 1.6.5: disposing a running command now stops Robocopy and finishes the task. `IsCancelled` is `true`, and `OnCommandCompleted` is not raised.
+
+In earlier versions the task never completes. Call `Stop()`, await the task, and then dispose.
 
 If your application is killed or crashes, no cleanup code runs and Robocopy carries on. To cover that case, put your process in a Windows [job object](https://learn.microsoft.com/windows/win32/procthread/job-objects) that ends its child processes.
 

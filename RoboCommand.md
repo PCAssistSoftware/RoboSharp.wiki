@@ -67,8 +67,8 @@ To parse a Robocopy command line or load a job file, see [Saving and Loading Job
 | SaveAsJobFile(path, ...) | Saves the options as an `.RCJ` file |
 | LoadFromJobFile(path), TryLoadFromJobFile(path, out cmd) | Static. Creates a command from an `.RCJ` file |
 | MergeJobFile(jobFile) | Adds a job file's options to this command |
-| Clone(...) | Copies the command, optionally with a new source or destination |
-| Dispose() | Releases the process, stopping it if `StopIfDisposing` is true. A scheduled job is left running |
+| Clone(...) | Copies the command, optionally with a new source or destination. Before 1.6.5 the copy lost some settings, including `/XJD` and `/COMPRESS` |
+| Dispose() | Releases the process, stopping it if `StopIfDisposing` is true. A scheduled job is left running. Since 1.6.5 this also finishes a running job's task |
 
 The start methods accept an optional domain, user name and password.
 
@@ -95,9 +95,11 @@ command.Stop();
 var results = await copy;          // results.Status.WasCancelled is true
 ```
 
-Do not call these straight after starting. Until the Robocopy process is up, `Pause()` can throw an `InvalidOperationException`.
+Since 1.6.5 these are safe to call straight after starting. `Stop()` then prevents Robocopy from being launched, and `Pause()` does nothing until it is running. In earlier versions they could throw an `InvalidOperationException`, and the copy carried on.
 
-To end a job early, call `Stop()` and then await the task. If you call `Dispose()` on a running job instead, Robocopy stops but the task from `StartAsync()` never completes, so anything awaiting it waits forever.
+To end a job early, call `Stop()` and then await the task. Since 1.6.5 you can also call `Dispose()`: the task finishes and `IsCancelled` is `true`, but `OnCommandCompleted` is not raised. With `StopIfDisposing = false`, Robocopy is left running and the task finishes without results.
+
+> In versions before 1.6.5, the task of a job disposed while running never completes, so anything awaiting it waits forever. Call `Stop()` and await the task before disposing.
 
 ## Deriving from RoboCommand
 

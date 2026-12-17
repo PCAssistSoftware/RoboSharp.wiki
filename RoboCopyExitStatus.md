@@ -5,8 +5,8 @@ Explains Robocopy's exit code. Available as [RoboCopyResults.Status](https://git
 | ExitCode | RoboCopyExitCodes | The exit code as a set of flags |
 | ExitCodeValue | int | The exit code as a number |
 | Successful | bool | Not cancelled, and the code is below 16. **Still `true` when some files failed** |
-| HasWarnings | bool | The code is 4 or more |
-| HasErrors | bool | The code is 16 or more |
+| HasWarnings | bool | The code is 4 or more: mismatches, failed files or a serious error |
+| HasErrors | bool | The code is 16 or more: a serious error. **`false` when only some files failed** |
 | WasCancelled | bool | The job was stopped before it finished |
 
 ```csharp

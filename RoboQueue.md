@@ -21,7 +21,7 @@ Things to know:
 
 - **Give each job a `Name`** so you can tell them apart in events.
 - **The list is locked while the queue runs.** Adding or removing a command throws `ListAccessDeniedException`.
-- **A job that cannot start is missing from the results.** Handle `OnCommandError` and compare `results.Count` with `ListCount`.
+- **A job that cannot start is missing from the results.** Since 1.6.5 it is listed in `JobsWithoutResults`, with the reason. See [Results](#results).
 - Any [IRoboCommand](https://github.com/PCAssistSoftware/RoboSharp/wiki/IRoboCommand) can be queued, including those in [Extensions](https://github.com/PCAssistSoftware/RoboSharp/wiki/Extensions).
 
 ## Dry run, then copy
@@ -56,7 +56,7 @@ var results = await queue.StartAll();
 | CopyOperationCompleted, ListOnlyCompleted | bool | Whether each kind of run has finished |
 | WasCancelled | bool | `StopAll` was called. Reset at the next start |
 | AnyRunning, AnyPaused, AnyCancelled | bool | State of the individual commands |
-| JobsStarted, JobsComplete, JobsCompletedSuccessfully, JobsCurrentlyRunning | int | Job counts for this run |
+| JobsStarted, JobsComplete, JobsCompletedSuccessfully, JobsCurrentlyRunning | int | Job counts for this run. `JobsCompletedSuccessfully` counts every job that was not cancelled, including those where some files failed |
 | RunResults, ListResults | IRoboQueueResults | Results of the last copy and the last list-only run |
 | ProgressEstimator | [IProgressEstimator](https://github.com/PCAssistSoftware/RoboSharp/wiki/IProgressEstimator) | Combined progress of all jobs |
 
@@ -73,7 +73,7 @@ Most properties raise `PropertyChanged`. `AnyRunning`, `AnyPaused` and `AnyCance
 | RemoveCommand(...), ReplaceCommand(...), ClearCommandList() | Change the list |
 | ForEach(action) | Does something to every command, such as setting an option |
 | Find(...), FindAll(...), Contains(...), IndexOf(...) | Search the list |
-| Dispose() | Disposes every command, which stops any that are running |
+| Dispose() | Disposes every command, which stops any that are running. Since 1.6.5 a running queue also finishes its task and starts no further jobs |
 
 The start methods accept an optional domain, user name and password, which are used for every job.
 
@@ -97,3 +97,24 @@ Attach handlers before calling `StartAll`. Handlers added once a job is running 
 ## Results
 
 `StartAll` returns an `IRoboQueueResults`. It is a read-only list of each job's [RoboCopyResults](https://github.com/PCAssistSoftware/RoboSharp/wiki/RoboCopyResults), with the combined statistics of an [IRoboCopyResultsList](https://github.com/PCAssistSoftware/RoboSharp/wiki/IRoboCopyResultsList) plus `StartTime`, `EndTime` and `TimeSpan`.
+
+### Jobs that did not run
+
+New in 1.6.5: `JobsWithoutResults` lists the jobs that reported an error and gave no results, for example because their source folder does not exist. Each entry has the `Command`, the `Error` text and the `Exception`, if there was one. Jobs that were not reached because the queue was stopped are not listed.
+
+It is on the `RoboQueueResults` class, which you get from `GetRunResults()`, `GetListResults()` or the `RunCompleted` event:
+
+```csharp
+await queue.StartAll();
+foreach (var job in queue.GetRunResults().JobsWithoutResults)
+    Console.WriteLine($"{job.Command.Name} did not run: {job.Error}");
+```
+
+```vb
+Await queue.StartAll()
+For Each job In queue.GetRunResults().JobsWithoutResults
+    Console.WriteLine($"{job.Command.Name} did not run: {job.Error}")
+Next
+```
+
+These jobs are not part of the combined results or status, so `Status.AllSuccessful` can be `true` while this list is not empty.
