@@ -31,7 +31,7 @@ var d = new RoboCommand(@"C:\Source", @"D:\Backup", "Nightly", CopyActionFlags.M
 var e = new RoboCommand(b, NewDestination: @"E:\Backup");
 ```
 
-> **Warning:** do not use the constructor that takes exactly three strings, `new RoboCommand(source, destination, name)`. In version 1.6.3 it assigns them in the wrong order, so the destination is used as the source. Pass a `CopyActionFlags` value as a fourth argument, or set `Name` separately.
+> **Fixed in 1.6.4:** in versions 1.3.6 to 1.6.3, `new RoboCommand(source, destination, name)` assigned its arguments in the wrong order, so the destination was used as the source. Update to 1.6.4 or later before using it. If you worked around this by passing the name first, change the order to source, destination, name when you update.
 
 To parse a Robocopy command line or load a job file, see [Saving and Loading Jobs](https://github.com/PCAssistSoftware/RoboSharp/wiki/Saving-and-Loading-Jobs). `RoboCommandFactory` creates commands that share default options.
 
