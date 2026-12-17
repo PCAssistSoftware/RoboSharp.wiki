@@ -1,4 +1,4 @@
-- Derived from PropertyChangedEventArgs
+Derived from PropertyChangedEventArgs
 
 Sent when a Statistics object property has been updated.
 

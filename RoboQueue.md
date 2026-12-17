@@ -1,82 +1,99 @@
-#### Implemented Interfaces:
-- 
+`RoboQueue` runs a list of commands, one after another or several at a time, and combines their results.
 
-#### Properties:
+```csharp
+using RoboSharp;
 
-| Property Name | Property Type | Description |
-| ------------- |  ------------ | ----------- |
-| Name | string | Custom Name for the object to refer to it by - Has no effect on functionality. |
+using var queue = new RoboQueue("Nightly backup", maxConcurrentJobs: 2);
 
-#### Events:
+queue.AddCommand(new RoboCommand(@"C:\Documents", @"D:\Backup\Documents", "Documents", CopyActionFlags.Mirror));
+queue.AddCommand(new RoboCommand(@"C:\Pictures", @"D:\Backup\Pictures", "Pictures", CopyActionFlags.Mirror));
 
+queue.OnCommandError += (job, e) => Console.WriteLine($"{job.Name} could not start: {e.Error}");
+queue.OnCommandCompleted += (job, e) => Console.WriteLine($"{job.Name}: {e.Results.FilesStatistic}");
 
-#### Methods:
+var results = await queue.StartAll();
 
-
-
-
-
-
-
-# RoboQueue Example Code
-
-The following code was used to set up a RoboQueue job in a window that displays progress and results: (WinForms application).
-This code runs RoboQueue as ListOnly, then immediately starts the copy operation.
-
-
-#### Members of the form
-
-```
-    private bool started;
-    private bool cancelled;
-    private bool StartOnShown = false;
-    private long FilesProcessed = 0;
-    private long TotalFiles = 0;    
-    
-    public RoboSharp.RoboQueue RoboCopyCommands { get; set; }
-    public bool IsPaused => RoboCopyCommands.IsPaused;
-    public bool IsRunning => RoboCopyCommands.IsRunning;
+Console.WriteLine($"Jobs finished: {results.Count} of {queue.ListCount}");
+Console.WriteLine($"Files copied:  {results.FilesStatistic.Copied}");
 ```
 
-#### Code that starts the Copy Operation
+Things to know:
+
+- **Give each job a `Name`** so you can tell them apart in events.
+- **The list is locked while the queue runs.** Adding or removing a command throws `ListAccessDeniedException`.
+- **A job that cannot start is missing from the results.** Handle `OnCommandError` and compare `results.Count` with `ListCount`.
+- Any [IRoboCommand](https://github.com/PCAssistSoftware/RoboSharp/wiki/IRoboCommand) can be queued, including those in [Extensions](https://github.com/PCAssistSoftware/RoboSharp/wiki/Extensions).
+
+## Dry run, then copy
+
+```csharp
+using RoboSharp;
+
+using var queue = new RoboQueue();
+// queue.AddCommand(...)
+
+// List all jobs at the same time
+queue.MaxConcurrentJobs = 0;
+var plan = await queue.StartAll_ListOnly();
+Console.WriteLine($"{plan.FilesStatistic.Copied} files to copy");
+
+// Then copy one at a time
+queue.MaxConcurrentJobs = 1;
+var results = await queue.StartAll();
 ```
-    //Run all RoboCopy Command at same time to get the total file counts for each one
-    started = true;
-    cancelled = false;
-    IsComplete = false;
 
-    //Setup Event Handlers
-    RoboCopyCommands.OnCommandError += RoboSharpObject_OnCommandError;  //Log to program log
-    RoboCopyCommands.OnError += RoboSharpObject_OnError; //Handler that Displays Message to user & issues RoboQueue.StopAll()
-    RoboCopyCommands.OnCommandStarted += RoboCopyCommands_OnCommandStarted;
-    RoboCopyCommands.TaskFaulted += RoboCopyCommands_TaskFaulted; // Breakpoint in handler is used for debugging the form and logging the exceptions
+## Properties
 
-    // Update labels on the form
-    this.Invoke(new Action(() =>
-    {
-        this.txt_Source.Text = "Scanning Files";
-        this.txt_Destination.Text = "Please Wait";
-    }));
-                
-    // Await Count - Runs all List-Only jobs at same time
-    RoboCopyCommands.ForEach(cmd => cmd.CopyOptions.MultiThreadedCopiesCount = 3);
-    RoboCopyCommands.MaxConcurrentJobs = 0;
-    IRoboQueueResults ListResults = await RoboCopyCommands.StartAll_ListOnly();
-    TotalFiles = ListResults.FilesStatistic.Total; //Assign value for progress bar
+| Property | Type | Description |
+| --- | --- | --- |
+| Name | string | Your own label for the queue |
+| MaxConcurrentJobs | int | How many jobs may run at once. Default 1. Use 0 for no limit |
+| Commands | ReadOnlyCollection&lt;IRoboCommand&gt; | The commands in the queue. Can be used for data binding |
+| ListCount | int | Number of commands |
+| IsRunning | bool | The queue is running or paused |
+| IsPaused | bool | `PauseAll` was called |
+| IsCopyOperationRunning, IsListOnlyRunning | bool | Which kind of run is in progress |
+| CopyOperationCompleted, ListOnlyCompleted | bool | Whether each kind of run has finished |
+| WasCancelled | bool | `StopAll` was called. Reset at the next start |
+| AnyRunning, AnyPaused, AnyCancelled | bool | State of the individual commands |
+| JobsStarted, JobsComplete, JobsCompletedSuccessfully, JobsCurrentlyRunning | int | Job counts for this run |
+| RunResults, ListResults | IRoboQueueResults | Results of the last copy and the last list-only run |
+| ProgressEstimator | [IProgressEstimator](https://github.com/PCAssistSoftware/RoboSharp/wiki/IProgressEstimator) | Combined progress of all jobs |
 
-    //Event Handlers for Copy Operation
-    RoboCopyCommands.OnFileProcessed += RoboSharpObject_OnFileProcessed; //This Increments an overall ProgressBar
-    RoboCopyCommands.OnCopyProgressChanged += RoboSharpObject_OnCopyProgressChanged; //This Increments a per-File Progress Bar
-    RoboCopyCommands.OnCommandCompleted += RoboSharpObject_OnCommandCompleted;
-    RoboCopyCommands.OnProgressEstimatorCreated += RoboCopyCommands_OnProgressEstimatorCreated;
+Most properties raise `PropertyChanged`. `AnyRunning`, `AnyPaused` and `AnyCancelled` do not.
 
-    //Start Copy Operation
-    this.SetPauseResumeButtonState(true);
-    RoboCopyCommands.ForEach(cmd => cmd.CopyOptions.MultiThreadedCopiesCount = 1);
-    RoboCopyCommands.MaxConcurrentJobs = 1;                
-    IRoboQueueResults RunResults = await RoboCopyCommands.StartAll();
+## Methods
 
-    started = false;
-    IsComplete = true;
-    SetPauseResumeButtonState(true);
-```
+| Method | Description |
+| --- | --- |
+| StartAll() | Runs every command and returns the combined results |
+| StartAll_ListOnly() | Dry run of every command |
+| PauseAll(), ResumeAll(), StopAll() | Control the running jobs |
+| AddCommand(...) | Adds one or more commands |
+| RemoveCommand(...), ReplaceCommand(...), ClearCommandList() | Change the list |
+| ForEach(action) | Does something to every command, such as setting an option |
+| Find(...), FindAll(...), Contains(...), IndexOf(...) | Search the list |
+| Dispose() | Disposes every command, which stops any that are running |
+
+The start methods accept an optional domain, user name and password, which are used for every job.
+
+## Events
+
+`OnFileProcessed`, `OnCopyProgressChanged`, `OnError`, `OnCommandError` and `OnCommandCompleted` are passed on from each command. The sender is the command that raised it. See [IRoboCommand](https://github.com/PCAssistSoftware/RoboSharp/wiki/IRoboCommand#events).
+
+The queue adds its own:
+
+| Event | Raised when |
+| --- | --- |
+| OnCommandStarted | A command starts |
+| OnProgressEstimatorCreated | A run starts and the combined estimator is available |
+| RunCompleted | All jobs have finished |
+| RunResultsUpdated, ListResultsUpdated | A job's results are added to the combined results |
+| TaskFaulted | An unhandled exception occurred in the queue or a command |
+| PropertyChanged, CollectionChanged | For data binding |
+
+Attach handlers before calling `StartAll`. Handlers added once a job is running are not picked up by that job.
+
+## Results
+
+`StartAll` returns an `IRoboQueueResults`. It is a read-only list of each job's [RoboCopyResults](https://github.com/PCAssistSoftware/RoboSharp/wiki/RoboCopyResults), with the combined statistics of an [IRoboCopyResultsList](https://github.com/PCAssistSoftware/RoboSharp/wiki/IRoboCopyResultsList) plus `StartTime`, `EndTime` and `TimeSpan`.

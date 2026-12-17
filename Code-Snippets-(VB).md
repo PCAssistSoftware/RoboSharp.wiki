@@ -1,132 +1,164 @@
-This section contains various VB.NET code snippets that may be useful to anyone creating apps which use RoboSharp
+Short examples to copy and adapt. The same examples are available in [C#](https://github.com/PCAssistSoftware/RoboSharp/wiki/Code-Snippets-(C%23)).
 
-## Basic Usage
+Put these in an `Async` method. For event handlers use `Async Sub`; otherwise use `Async Function ... As Task`.
 
-```vb
-Public Sub Backup()
-	Dim backup As New RoboCommand()
-	' events
-	AddHandler backup.OnFileProcessed, AddressOf backup_OnFileProcessed
-	AddHandler backup.OnCommandCompleted, AddressOf backup_OnCommandCompleted
-
-	' copy options
-	backup.CopyOptions.Source = Source.Text
-	backup.CopyOptions.Destination = Destination.Text
-	backup.CopyOptions.CopySubdirectories = True
-	backup.CopyOptions.UseUnbufferedIo = True
-
-	' select options
-	backup.SelectionOptions.OnlyCopyArchiveFilesAndResetArchiveFlag = True
-        backup.SelectionOptions.ExcludedFiles.Add("myfile.txt")
-        backup.SelectionOptions.ExcludedFiles.Add("my file.txt")
-        ' or
-        'Dim FilestoExclude As New List(Of String)({"myfile.txt", "my file.txt"})
-        'backup.SelectionOptions.ExcludedFiles.AddRange(FilestoExclude)
-        'same methods can be used for ExcludedDirectories
-
-	' retry options
-	backup.RetryOptions.RetryCount = 1
-	backup.RetryOptions.RetryWaitTime = 2
-	backup.Start()
-End Sub
-
-Private Sub backup_OnFileProcessed(ByVal sender As Object, ByVal e As FileProcessedEventArgs)
-	Me.BeginInvoke(CType(Sub()
-		CurrentOperation.Text = e.ProcessedFile.FileClass
-		CurrentFile.Text = e.ProcessedFile.Name
-		CurrentSize.Text = e.ProcessedFile.Size.ToString()
-	End Sub, Action))
-End Sub
-
-Private Sub backup_OnCommandCompleted(ByVal sender As Object, ByVal e As RoboCommandCompletedEventArgs)
-	Me.BeginInvoke(CType(Sub()
-		MessageBox.Show("Backup Complete!")
-	End Sub, Action))
-End Sub
-```
-
-## RoboCopyResultsList
-
-PR [#127](https://github.com/tjscience/RoboSharp/pull/127) adds some great new methods for handling results which can be used when running multiple jobs. This then allows you to view combined totals for files, directories and bytes as well as averages for speed, along with log, status and exit code information for each job
-
-Basic usage example shown below - the new methods are all demonstrated in more detail in the included example BackupApp
+## Copy a folder
 
 ```vb
-Private JobResults As New Results.RoboCopyResultsList()
+Imports RoboSharp
 
-Private Sub copy_OnCommandCompleted(ByVal sender As Object, ByVal e As RoboCommandCompletedEventArgs)
-   Me.BeginInvoke(CType(Sub()
-	   OptionsGrid.IsEnabled = True
-	   ProgressGrid.IsEnabled = False
+Using command As New RoboCommand("C:\Source", "D:\Backup", CopyActionFlags.CopySubdirectoriesIncludingEmpty)
+    AddHandler command.OnCommandError, Sub(s, e) Console.WriteLine($"Could not start: {e.Error}")
 
-	   Dim results = e.Results
-	   JobResults.Add(e.Results)
-   End Sub, Action))
-End Sub
-
-Private result As Results.RoboCopyResults = CType(Me.ListBox_JobResults.SelectedItem, Results.RoboCopyResults)
-Private NL As String = Environment.NewLine
-lbl_SelectedItemTotals.Content = $"Selected Job:" & $"{NL}Source: {If(result?.Source, "")}" & $"{NL}Destination: {If(result?.Destination, "")}" & $"{NL}Total Directories: {If(result?.DirectoriesStatistic?.Total, 0)}" & $"{NL}Total Files: {If(result?.FilesStatistic?.Total, 0)}" & $"{NL}Total Size (bytes): {If(result?.BytesStatistic?.Total, 0)}" & $"{NL}Speed (Bytes/Second): {If(result?.SpeedStatistic?.BytesPerSec, 0)}" & $"{NL}Speed (MB/Min): {If(result?.SpeedStatistic?.MegaBytesPerMin, 0)}" & $"{NL}{If(result?.Status.ToString(), "")}"
-
-Dim NL As String = Environment.NewLine
-lbl_OverallTotals.Content = $"Job History:" & $"{NL}Total Directories: {JobResults.DirectoriesStatistic.Total}" & $"{NL}Total Files: {JobResults.FilesStatistic.Total}" & $"{NL}Total Size (bytes): {JobResults.BytesStatistic.Total}" & $"{NL}Speed (Bytes/Second): {JobResults.SpeedStatistic.BytesPerSec}" & $"{NL}Speed (MB/Min): {JobResults.SpeedStatistic.MegaBytesPerMin}" & $"{NL}Any Jobs Cancelled: {(If(JobResults.Status.WasCancelled, "YES", "NO"))}" & $"{NL}{JobResults.Status.ToString()}"
+    Dim results = Await command.StartAsync()
+    If results IsNot Nothing Then
+        Console.WriteLine($"{results.FilesStatistic.Copied} files copied, {results.FilesStatistic.Failed} failed")
+    End If
+End Using
 ```
 
-
-
-
-
-
-
-***
-
-
-## .AddStatistic
-
-**N.B. The above has been superseded by changes in PR [#127](https://github.com/tjscience/RoboSharp/pull/127) but is still available to be used if required**
-
-
-This is useful if you are running multiple RoboCopy tasks as it allows you to add all the statistics to each other to generating overall results
+## Mirror a folder, with a preview
 
 ```vb
-Dim FileStats As New RoboSharp.Results.Statistic()
-Dim DirStats As New RoboSharp.Results.Statistic()
+Imports RoboSharp
 
-test = New RoboCommand()
+Using command As New RoboCommand("C:\Source", "D:\Backup", CopyActionFlags.Mirror)
+    Dim preview = Await command.StartAsync_ListOnly()
+    If preview Is Nothing Then Return
 
-' Run first task and add results
-test.CopyOptions.Source = "C:\SOURCE_1"
-test.CopyOptions.Destination = "C:\DESTINATION"
-
-Dim results1 As RoboSharp.Results.RoboCopyResults = Await test.StartAsync()
-
-FileStats.AddStatistic(results1.FilesStatistic)
-DirStats.AddStatistic(results1.DirectoriesStatistic)
-
-' Run second task and add results
-test.CopyOptions.Source = "C:\SOURCE_2"
-test.CopyOptions.Destination = "C:\DESTINATION"
-
-Dim results2 As RoboSharp.Results.RoboCopyResults = Await test.StartAsync()
-
-FileStats.AddStatistic(results2.FilesStatistic)
-DirStats.AddStatistic(results2.DirectoriesStatistic)
+    Console.WriteLine($"This will copy {preview.FilesStatistic.Copied} files and delete {preview.FilesStatistic.Extras}. Continue? (y/n)")
+    If Console.ReadLine() = "y" Then Await command.StartAsync()
+End Using
 ```
 
-You could also use .AddStatistic in the OnCommandCompleted event e.g.
+## Exclude files and folders
 
 ```vb
-Private Sub copy_OnCommandCompleted(ByVal sender As Object, ByVal e As RoboCommandCompletedEventArgs)
-			Me.BeginInvoke(CType(Sub()
-				' Get robocopy results
-				Dim AnalysisResults As RoboSharp.Results.RoboCopyResults = e.Results
+Imports RoboSharp
 
-				FileStats.AddStatistic(AnalysisResults.FilesStatistic)
-			End Sub, Action))
-End Sub
+Dim command As New RoboCommand("C:\Projects", "D:\Backup", CopyActionFlags.CopySubdirectories)
+command.SelectionOptions.ExcludedFiles.AddRange({"*.tmp", "my file.txt"})
+command.SelectionOptions.ExcludedDirectories.AddRange({"bin", "obj"})
 ```
 
-## .AverageStatistics
+## Copy only certain files
 
-**N.B. The above has been replaced by improved methods in PR [#127](https://github.com/tjscience/RoboSharp/pull/127)**
+```vb
+Imports RoboSharp
 
+Dim command As New RoboCommand("C:\Source", "D:\Backup", CopyActionFlags.CopySubdirectories)
+command.CopyOptions.AddFileFilter("*.jpg", "*.png")
+```
+
+## Move files older than 30 days
+
+```vb
+Imports RoboSharp
+
+Using command As New RoboCommand("C:\Logs", "D:\Archive", CopyActionFlags.MoveFiles Or CopyActionFlags.CopySubdirectories)
+    command.SelectionOptions.MinFileAge = "30"
+    Await command.StartAsync()
+End Using
+```
+
+## Write a log file
+
+```vb
+Imports RoboSharp
+
+Using command As New RoboCommand("C:\Source", "D:\Backup")
+    command.LoggingOptions.LogPath = "C:\Logs\backup.log"
+    command.LoggingOptions.VerboseOutput = True
+    Await command.StartAsync()
+End Using
+```
+
+## Show progress in a WinForms app
+
+```vb
+Imports System.Windows.Forms
+Imports RoboSharp
+Imports RoboSharp.Interfaces
+
+Public Class CopyForm
+    Inherits Form
+
+    Private ReadOnly fileProgress As New ProgressBar()
+    Private ReadOnly currentFile As New Label()
+
+    Public Async Function CopyAsync(source As String, destination As String) As Task
+        Using command As New RoboCommand(source, destination, CopyActionFlags.CopySubdirectories)
+            AddHandler command.OnFileProcessed, AddressOf Command_OnFileProcessed
+            AddHandler command.OnCopyProgressChanged, AddressOf Command_OnCopyProgressChanged
+            Await command.StartAsync()
+        End Using
+    End Function
+
+    Private Sub Command_OnFileProcessed(sender As IRoboCommand, e As FileProcessedEventArgs)
+        If e.ProcessedFile.FileClassType <> FileClassType.File Then Return
+        BeginInvoke(Sub() currentFile.Text = e.ProcessedFile.Name)
+    End Sub
+
+    Private Sub Command_OnCopyProgressChanged(sender As IRoboCommand, e As CopyProgressEventArgs)
+        BeginInvoke(Sub() fileProgress.Value = CInt(e.CurrentFileProgress))
+    End Sub
+End Class
+```
+
+Events are raised on background threads, so `BeginInvoke` is needed before changing a control. In WPF use `Dispatcher.BeginInvoke`. For the progress of a whole job, see [Progress Reporting](https://github.com/PCAssistSoftware/RoboSharp/wiki/Progress-Reporting#the-whole-job).
+
+## Run several jobs
+
+```vb
+Imports RoboSharp
+
+Using queue As New RoboQueue("Backup", maxConcurrentJobs:=2)
+    queue.AddCommand(New RoboCommand("C:\Documents", "D:\Backup\Documents", "Documents", CopyActionFlags.CopySubdirectories))
+    queue.AddCommand(New RoboCommand("C:\Pictures", "D:\Backup\Pictures", "Pictures", CopyActionFlags.CopySubdirectories))
+
+    Dim results = Await queue.StartAll()
+    Console.WriteLine($"{results.FilesStatistic.Copied} files copied in {results.TimeSpan}")
+End Using
+```
+
+## Add up results from separate jobs
+
+```vb
+Imports RoboSharp
+Imports RoboSharp.Results
+
+Dim history As New RoboCopyResultsList()
+
+For Each folder In {"Documents", "Pictures"}
+    Using command As New RoboCommand($"C:\{folder}", $"D:\Backup\{folder}")
+        Dim results = Await command.StartAsync()
+        If results IsNot Nothing Then history.Add(results)
+    End Using
+Next
+
+Console.WriteLine($"Total files: {history.FilesStatistic.Total}")
+Console.WriteLine($"Total bytes: {history.BytesStatistic.Total:N0}")
+Console.WriteLine($"Average speed: {history.SpeedStatistic.MegaBytesPerMin:N0} MB/min")
+```
+
+## Save a job and load it again
+
+```vb
+Imports RoboSharp
+
+Dim command As New RoboCommand("C:\Source", "D:\Backup", "Nightly", CopyActionFlags.Mirror)
+Await command.SaveAsJobFile("C:\Jobs\Nightly.rcj", IncludeSource:=True, IncludeDestination:=True)
+
+Using loaded = RoboCommand.LoadFromJobFile("C:\Jobs\Nightly.rcj")
+    Await loaded.StartAsync()
+End Using
+```
+
+## Run an existing Robocopy command
+
+```vb
+Imports RoboSharp
+
+Dim command = RoboCommandParser.Parse("robocopy C:\Source D:\Backup *.pdf /E /XO /R:2 /W:5")
+Await command.StartAsync()
+```

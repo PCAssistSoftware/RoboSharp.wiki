@@ -3,8 +3,8 @@
 - ICloneable
 
 #### Implemented By:
-- [SpeedStatistic](https://github.com/tjscience/RoboSharp/wiki/SpeedStatistic)
-- [AverageSpeedStatistic](https://github.com/tjscience/RoboSharp/wiki/AverageSpeedStatistic)
+- [SpeedStatistic](https://github.com/PCAssistSoftware/RoboSharp/wiki/SpeedStatistic)
+- [AverageSpeedStatistic](https://github.com/PCAssistSoftware/RoboSharp/wiki/AverageSpeedStatistic)
 
 #### Properties:
 

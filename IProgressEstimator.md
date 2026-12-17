@@ -1,19 +1,19 @@
 ## Purpose:
 This interface was designed to be used by a user interface to report live results of a robocopy as the process runs. The IProgressEstimator is created as the copy operation begins, but after validation occurs (such as ensuring the paths exist). See 'Typical Usage' below for how to work into your application.
 
-This interface is for reporting number of files and directories, not file copy progress, which is already reported via `IRoboCommand.OnCopyProgressChanged`. See [IRoboCommand](https://github.com/tjscience/RoboSharp/wiki/IRoboCommand)
+This interface is for reporting number of files and directories, not file copy progress, which is already reported via `IRoboCommand.OnCopyProgressChanged`. See [IRoboCommand](https://github.com/PCAssistSoftware/RoboSharp/wiki/IRoboCommand)
 
 ## Implemented By:
-- [ProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/ProgressEstimator)
-- [RoboQueueProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/RoboQueueProgressEstimator)
+- [ProgressEstimator](https://github.com/PCAssistSoftware/RoboSharp/wiki/ProgressEstimator)
+- [RoboQueueProgressEstimator](https://github.com/PCAssistSoftware/RoboSharp/wiki/RoboQueueProgressEstimator)
 
 ## Properties:
 
 | Property Name | Property Type | Description |
 | ------------- |  ------------ | ----------- |
-| DirectoriesStatistic | [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)| Estimate of current number of directories processed while the job is still running. |
-| FilesStatistic| [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)| Estimate of current number of files processed while the job is still running. |
-| BytesStatistic| [IStatistic](https://github.com/tjscience/RoboSharp/wiki/IStatistic)| Estimate of current number of bytes processed while the job is still running. |
+| DirectoriesStatistic | [IStatistic](https://github.com/PCAssistSoftware/RoboSharp/wiki/IStatistic)| Estimate of current number of directories processed while the job is still running. |
+| FilesStatistic| [IStatistic](https://github.com/PCAssistSoftware/RoboSharp/wiki/IStatistic)| Estimate of current number of files processed while the job is still running. |
+| BytesStatistic| [IStatistic](https://github.com/PCAssistSoftware/RoboSharp/wiki/IStatistic)| Estimate of current number of bytes processed while the job is still running. |
 
 ## Events:
 
@@ -27,9 +27,9 @@ This interface is for reporting number of files and directories, not file copy p
 </tr></thead>
 <tr>
 <td>ValuesUpdated</td>
-<td><a href="https://github.com/tjscience/RoboSharp/blob/dev/RoboSharp/EventArgObjects/IProgressEstimatorUpdateEventArgs.cs#L14">IProgressEstimatorUpdateEventArgs</a></td>
+<td><a href="https://github.com/PCAssistSoftware/RoboSharp/blob/dev/RoboSharp/EventArgObjects/IProgressEstimatorUpdateEventArgs.cs#L14">IProgressEstimatorUpdateEventArgs</a></td>
 
-<td><a href="https://github.com/tjscience/RoboSharp/blob/dev/RoboSharp/Results/ProgressEstimator.cs#L133C30-L133C49">UIUpdateEventHandler</a></td>
+<td><a href="https://github.com/PCAssistSoftware/RoboSharp/blob/dev/RoboSharp/Results/ProgressEstimator.cs#L133C30-L133C49">UIUpdateEventHandler</a></td>
 <td>This event is fired when the values of the progress estimator are updated. Default implementations will only raise the event every 150ms in order to avoid overloading the UI.</td>
 </tr>
 </table>
@@ -37,11 +37,13 @@ This interface is for reporting number of files and directories, not file copy p
 ## Methods:
 
 * GetExitCode()
-   * Parse this object's stats and return a [RoboCopyExitCodes](https://github.com/tjscience/RoboSharp/wiki/IStatistic) enum.
+   * Parse this object's stats and return a [RoboCopyExitCodes](https://github.com/PCAssistSoftware/RoboSharp/wiki/RoboCopyExitStatus) enum.
 
 ## Typical Usage
 
-Example App : https://github.com/tjscience/RoboSharp/blob/dev/RoboSharp.BackupApp/ViewModels/CommandProgressViewModel.cs
+For complete examples, including WPF and WinForms, see [Progress Reporting](https://github.com/PCAssistSoftware/RoboSharp/wiki/Progress-Reporting).
+
+Example App : https://github.com/PCAssistSoftware/RoboSharp/blob/dev/RoboSharp.BackupApp/ViewModels/CommandProgressViewModel.cs
 
 Overview:
 - Subscribe to `IRoboCommand.OnProgressEstimatorCreated`
@@ -106,7 +108,7 @@ private void BindToProgressEstimator(object sender, EventArgObjects.ProgressEsti
 // Report the number of files copied  / total files to copy
 private void EstimatorValuesUpdated(object sender, IProgressEstimatorUpdateEventArgs e)
 {
-    TotalProgress = (double)(e.FilesStatistic.Total / listResults.FilesStatistic.Total)*100;
+    TotalProgress = 100.0 * e.FilesStatistic.Total / listResults.FilesStatistic.Total;
 }
 
 

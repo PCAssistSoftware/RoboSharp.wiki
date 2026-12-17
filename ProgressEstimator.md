@@ -3,13 +3,13 @@ This object can be used to report live results of a robocopy operation to a user
 
 ## Typical Usage 
 
-- Methods would be used for custom implementations, see [RoboMover](https://github.com/tjscience/RoboSharp/blob/dev/RoboSharp.Extensions/RoboMover.cs)
+- Methods would be used for custom implementations, see [RoboMover](https://github.com/PCAssistSoftware/RoboSharp/blob/dev/RoboSharp.Extensions/RoboMover.cs)
 
-- UI Usage would be used based on the IProgressEstimator interface, see [IProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/IProgressEstimator/)
+- UI Usage would be used based on the IProgressEstimator interface, see [IProgressEstimator](https://github.com/PCAssistSoftware/RoboSharp/wiki/IProgressEstimator/)
 
 ## Implemented Interfaces:
-- [IProgressEstimator](https://github.com/tjscience/RoboSharp/wiki/IProgressEstimator)
-- [IResults](https://github.com/tjscience/RoboSharp/wiki/IResults)
+- [IProgressEstimator](https://github.com/PCAssistSoftware/RoboSharp/wiki/IProgressEstimator)
+- [IResults](https://github.com/PCAssistSoftware/RoboSharp/wiki/IResults)
 
 
 
@@ -33,19 +33,19 @@ This object can be used to report live results of a robocopy operation to a user
 
 <tr>
 <td>DirectoriesStatistic</td>
-<td><a href="https://github.com/tjscience/RoboSharp/wiki/IStatistic">IStatistic</a></td>
-<td>Estimate of current number of files processed while the job is still running.</td>
+<td><a href="https://github.com/PCAssistSoftware/RoboSharp/wiki/IStatistic">IStatistic</a></td>
+<td>Estimate of current number of directories processed while the job is still running.</td>
 </tr>
 
 <tr>
 <td>FilesStatistic</td>
-<td><a href="https://github.com/tjscience/RoboSharp/wiki/IStatistic">IStatistic</a></td>
+<td><a href="https://github.com/PCAssistSoftware/RoboSharp/wiki/IStatistic">IStatistic</a></td>
 <td>Estimate of current number of files processed while the job is still running.</td>
 </tr>
 
 <tr>
 <td>BytesStatistic</td>
-<td><a href="https://github.com/tjscience/RoboSharp/wiki/IStatistic">IStatistic</a></td>
+<td><a href="https://github.com/PCAssistSoftware/RoboSharp/wiki/IStatistic">IStatistic</a></td>
 <td>Estimate of current number of bytes processed while the job is still running.</td>
 </tr>
 </tbody>
@@ -62,9 +62,9 @@ This object can be used to report live results of a robocopy operation to a user
 </tr></thead>
 <tr>
 <td>ValuesUpdated</td>
-<td><a href="https://github.com/tjscience/RoboSharp/blob/dev/RoboSharp/EventArgObjects/IProgressEstimatorUpdateEventArgs.cs#L14">IProgressEstimatorUpdateEventArgs</a></td>
+<td><a href="https://github.com/PCAssistSoftware/RoboSharp/blob/dev/RoboSharp/EventArgObjects/IProgressEstimatorUpdateEventArgs.cs#L14">IProgressEstimatorUpdateEventArgs</a></td>
 
-<td><a href="https://github.com/tjscience/RoboSharp/blob/dev/RoboSharp/Results/ProgressEstimator.cs#L133C30-L133C49">UIUpdateEventHandler</a></td>
+<td><a href="https://github.com/PCAssistSoftware/RoboSharp/blob/dev/RoboSharp/Results/ProgressEstimator.cs#L133C30-L133C49">UIUpdateEventHandler</a></td>
 <td>This event is fired when the values of the progress estimator are updated. Default implementations will only raise the event every 150ms in order to avoid overloading the UI.</td>
 </tr>
 </table>
