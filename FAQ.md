@@ -40,6 +40,30 @@ Usually not. `CopyOptions.MultiThreadedCopiesCount` makes Robocopy change the fo
 
 Check `RetryOptions`. RoboSharp's default is no retries, but a job file or a parsed command can set a high count. Also check `CopyOptions.RunHours`, `MonitorSourceChangesLimit` and `MonitorSourceTimeLimit`: with any of these, Robocopy is expected to keep running.
 
+### Moving from the root of a drive reports "Access is denied"
+
+With `MoveFilesAndDirectories` (`/MOVE`), Robocopy tries to delete the source folder after moving everything in it. If the source is the root of a drive, such as a FAT32 USB stick, it cannot be deleted and Robocopy reports an error, even though the files were moved. You can ignore that one error. Exclude the system folders as well, or Robocopy may try to move them:
+
+```csharp
+using System.IO;
+using RoboSharp;
+
+var command = new RoboCommand(@"E:\", @"E:\Backup");
+command.CopyOptions.CopySubdirectoriesIncludingEmpty = true;
+command.CopyOptions.MoveFilesAndDirectories = true;
+command.SelectionOptions.ExcludedDirectories.AddRange(
+    new[] { @"E:\Backup", "System Volume Information", "$RECYCLE.BIN" });
+
+command.OnError += (sender, e) =>
+{
+    bool harmless = e.ErrorCode == 5
+        && e.Error.Contains("Deleting Source Directory")   // English Windows
+        && Path.GetPathRoot(e.ErrorPath) == e.ErrorPath;
+
+    if (!harmless) Console.WriteLine($"{e.ErrorPath}: {e.ErrorDescription}");
+};
+```
+
 ## Permissions
 
 ### Some switches only work as administrator
